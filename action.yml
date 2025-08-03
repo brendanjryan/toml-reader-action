@@ -1,0 +1,25 @@
+name: "TOML Reader"
+description: "Read multiple fields from TOML files with named outputs"
+author: "https://github.com/brendanjryan"
+
+inputs:
+  file:
+    description: "The TOML file to read from"
+    required: true
+  fields:
+    description: 'Comma-separated list of fields to read with optional output names (e.g., "version=package.version,name=package.name")'
+    required: true
+
+outputs: {}
+# Dynamic outputs are created based on the fields input at runtime
+# Examples:
+# - For "version=package.version": creates output named "version"
+# - For "package.name": creates output named "package-name"
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+
+branding:
+  icon: "file-text"
+  color: "blue"
